@@ -1,0 +1,7 @@
+{
+    "live":  false,
+    "server":  "food",
+    "tool":  "get_addresses",
+    "error":  "Not authenticated with Swiggy MCP. Complete OAuth 2.1 login first.",
+    "timestamp":  "2026-12-11T16:55:34.136Z"
+}
