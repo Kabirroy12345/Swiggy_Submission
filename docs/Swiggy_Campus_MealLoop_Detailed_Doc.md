@@ -3,7 +3,7 @@
 **Competition:** Swiggy Food for Thought Challenge 2.0 (*"What should Swiggy build next for India's college students?"*)  
 **Product Name:** Swiggy Campus: MealLoop  
 **Tagline:** *Affordable meals. Smarter campus drops. Better food decisions.*  
-**Repository:** https://github.com/Tejas-Ranjeet/Swiggy-Food-for-Thought-Challenge-2.0  
+**Repository:** https://github.com/Kabirroy12345/Swiggy_Submission  
 **Pitch Deck:** [Swiggy_Campus_MealLoop_Pitch_Deck.pptx](Swiggy_Campus_MealLoop_Pitch_Deck.pptx)
 
 ---
@@ -101,7 +101,7 @@ $$\text{Discover} \rightarrow \text{Join a Meal Window} \rightarrow \text{Pay Yo
   - **Campus Collection & Tracking** (6 stages + pickup code) and **Post-Delivery Feedback** loop
   - **Swiggy MCP Connection Status** (`Demo Mode` / `Connecting` / `Live MCP`), **Delivery Partner (Rider Assistance) View**, **Pilot KPI Panel** (`Illustrative data`), **Dineout Under ₹600 for 2 Hook**, and **Reset Demo Data** control.
 - **`/campus/group` (`src/app/campus/group/page.tsx`)** — Window-tied shared group room with room code sharing, individual item-wise cost allocation, proportional GST/delivery split, per-member payment status, and cutoff countdown.
-- **`/campus/partner-dashboard` (`src/app/campus/partner-dashboard/page.tsx`)** — Restaurant partner view showing pre-cutoff committed orders per Meal Window, estimated prep load, batched-delivery savings, calendar demand forecaster (`Regular Week` / `Mess-Off Day` / `Exam Week`), surplus publisher, and student feedback metrics.
+- **`/campus/partner-dashboard` (`src/app/campus/partner-dashboard/page.tsx`)** — 3-tab operations & business suite: live-synced pre-cutoff committed orders per Meal Window, calendar demand forecaster (`Regular Week` / `Mess-Off Day` / `Exam Week`), persisted Surplus Meal Publisher (flows to `/campus`), Rider Gate-Batching Assistance, and an interactive **Swiggy Unit-Economics & Batching Simulator** slider (`3 → 25` orders).
 - **`/campus/resolve` (`src/app/campus/resolve/page.tsx`)** — Policy-backed AI Order Resolution engine with evidence upload/checks, case timeline, and human escalation.
 - **Main Swiggy Ecosystem Pages:** `/restaurants`, `/restaurants/[id]/dineout`, `/dineout`, `/instamart`, `/orders`, `/search`, `/support`, `/swiggy-super`, `/about`, `/corporate`, `/team`, `/careers`, `/city/[slug]`, `/privacy-policy`, `/terms-and-conditions`, `/cookie-policy`.
 
@@ -110,7 +110,8 @@ $$\text{Discover} \rightarrow \text{Join a Meal Window} \rightarrow \text{Pay Yo
   - `GET/POST /api/campus/profile` — Campus onboarding, hostel/gate selection, and Swiggy Student Rewards / monthly budget state
   - `GET/POST /api/campus/windows` — Campus Meal Windows board, joining windows, tiered fee calculation, and stage updates
   - `GET/POST /api/campus/group-cart` — Shared group cart rooms, member items, item-wise split, and payment status
-  - `GET/POST /api/campus/reviews` — Dish-level student reviews and post-delivery feedback submission
+  - `GET/POST /api/campus/reviews` — Dish-level student reviews and post-delivery feedback submission (`+25` Student Rewards pts once per order)
+  - `GET/POST /api/campus/surplus` — Persisted partner surplus flash deals surfaced live on `/campus`
   - `POST /api/campus/demo` — Demo scenario seeding & reset controls
 - **Swiggy MCP & OAuth 2.1 + PKCE APIs:**
   - `GET /api/campus/mcp/oauth/start` — Generates PKCE `code_verifier`/`code_challenge` (`S256`) and `state`, performs Dynamic Client Registration if needed, and redirects to `https://mcp.swiggy.com/auth/authorize`
@@ -158,4 +159,4 @@ $$\text{Discover} \rightarrow \text{Join a Meal Window} \rightarrow \text{Pay Yo
 ### 5.2 Pilot Rollout & KPIs
 - **Pilot Zone:** 1 residential college (e.g., MANIT Bhopal) across 4–6 hostel gates and 5–8 high-frequency partner restaurants.
 - **Tracked Pilot KPIs:** Window fill rate, orders per rider trip, net cost per delivered order, repeat window-join rate, average delivery fee per window, and on-time gate collection rate.
-- **Verified Build Check:** `npm run check` (`eslint`, `tsc --noEmit`, `next build` across 40 routes) passes with `0` errors.
+- **Verified Build Check:** `npm run check` (`eslint`, `tsc --noEmit`, `next build` across 41 routes) passes with `0` errors.
